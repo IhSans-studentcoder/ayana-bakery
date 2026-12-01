@@ -41,52 +41,45 @@ export interface SiteConfig {
     description: string;
     icon: string;
   }>;
-  initialNews: Array<{
-    id: string;
-    slug: string;
-    title: string;
-    category: string;
-    date: string;
-    excerpt: string;
-    thumbnail: string;
-  }>;
 }
 
 export const siteConfig: SiteConfig = {
   name: "Ayana Bakery",
-  brandTag: "Artisanal Homemade Bakery",
+  brandTag: "Roti & Pastry Rumahan",
   tagline: "Baked with quality, made for moments",
   description:
-    "Ayana Bakery menghadirkan aneka roti homemade, croissant renyah, kue istimewa, dan pastry berkelas yang dipanggang segar setiap hari dengan bahan alami pilihan dan penuh rasa syukur.",
+    "Ayana Bakery menghadirkan aneka roti lembut, milk bun, croissant, dan pastry rumahan yang dipanggang hangat setiap hari. Siap dipesan dan diantar langsung lewat WhatsApp serta melayani titip jual ke minimarket dan kantin sekolah sekitar Bekasi.",
   history: {
     title: "History of Ayana Bakery",
     foundingYear: "2021",
     initialCapital: "Rp50.000",
     paragraphs: [
-      "Ayana Bakery berawal dari sebuah hal sederhana yang tidak pernah diduga sebelumnya. Berawal dari hobi membuat roti dan membagikannya kepada teman-teman terdekat.",
-      "Sampai suatu hari, seorang teman ingin menikmati roti buatan saya tanpa rasa sungkan dan berkata, 'Aku mau beli dong.' Pembelian pertama saat itu bernilai Rp50.000.",
+      "Ayana Bakery berawal dari sebuah hal sederhana yang tidak pernah diduga sebelumnya. Berawal dari hobi membuat roti di dapur rumah dan membagikannya kepada teman-teman terdekat.",
+      "Sampai suatu hari, seorang teman ingin menikmati roti buatan kami tanpa rasa sungkan dan berkata, 'Aku mau beli dong.' Pembelian pertama saat itu bernilai Rp50.000.",
       "Uang Rp50.000 tersebut memiliki arti yang sangat mendalam—untuk pertama kalinya, sebuah penghasilan lahir dari kerja keras dan karya sendiri. Modal tersebut kemudian diputar kembali untuk membeli bahan baku, dimulai dengan membuat croissant menggunakan Danish pastry.",
-      "Dari modal awal yang sederhana tersebut, kami belajar memproduksi, menjual, dan mengembangkan usaha setahap demi setahap. Ini adalah perjalanan tentang memulai dari hal kecil, tekun belajar dari proses, memutar kembali hasil usaha, dan terus bertumbuh dengan penuh rasa syukur.",
+      "Dari modal awal yang sederhana tersebut, kami terus belajar memproduksi, menerima pesanan antar via WhatsApp, hingga menitipkan roti ke minimarket dan kantin sekolah sekitar. Semua dijalani setahap demi setahap dengan penuh rasa syukur.",
     ],
     productHighlights: [
       "Aneka Roti Lembut & Milk Bun",
-      "Bolu & Cake Spesial",
+      "Bolu & Kue Rumahan",
       "Bolen Pisang Gurih & Manis",
-      "Artisan Pastry & Croissant",
+      "Croissant & Pastry Panggang",
       "Cookies Renyah Homemade",
-      "Aneka Kreasi Homemade Lainnya",
+      "Snack Box & Titip Jual Kantin",
     ],
   },
   contact: {
-    address: "Jl. Senopati No. 42, Kebayoran Baru, Jakarta Selatan",
-    phone: "+62 812-3456-7890",
-    whatsapp: "+62 812-3456-7890",
-    whatsappLink: "https://wa.me/6281234567890?text=Halo%20Ayana%20Bakery,%20saya%20ingin%20bertanya%20seputar%20produk%20dan%20pemesanan",
+    address: "Jl. Makrik No. 40, Bojong Rawalumbu, Kota Bekasi",
+    phone: "+62 877-7420-2356",
+    whatsapp: "+62 877-7420-2356",
+    whatsappLink:
+      "https://wa.me/6287774202356?text=Halo%20Ayana%20Bakery,%20saya%20ingin%20pesan%20roti%20atau%20tanya%20seputar%20produk",
     email: "halo@ayanabakery.com",
     openingHours: "Setiap Hari: 07.00 - 21.00 WIB",
     freshBatchTimes: "Batch Roti Hangat: 07.30 & 14.00 WIB",
     mapsUrl: "https://maps.app.goo.gl/SmQHEyhQHA5dxYSf8",
-    mapsEmbedUrl: "https://maps.google.com/maps?q=Ayana%20Bakery&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    mapsEmbedUrl:
+      "https://maps.google.com/maps?q=-6.2905411,106.9996571&t=&z=17&ie=UTF8&iwloc=&output=embed",
   },
   logo: {
     src: "/images/logo.png",
@@ -94,108 +87,78 @@ export const siteConfig: SiteConfig = {
   },
   stats: [
     { value: "2021", label: "Tahun Berdiri" },
-    { value: "50+", label: "Varian Roti & Pastry" },
+    { value: "20+", label: "Varian Roti & Pastry" },
     { value: "100%", label: "Homemade & Alami" },
     { value: "4.9", label: "Rating Kepuasan" },
   ],
   pillars: [
     {
       title: "Bahan Pilihan Berkualitas",
-      description: "Mentega murni, tepung gandum berkualitas tinggi, dan bahan alami tanpa bahan pengawet sintetis.",
+      description:
+        "Menggunakan mentega, tepung, dan bahan alami pilihan yang aman dinikmati anak-anak maupun keluarga tanpa pengawet sintetis.",
       icon: "Wheat",
     },
     {
-      title: "Fermentasi & Teknik Sempurna",
-      description: "Adonan difermentasi dengan waktu ideal untuk menghasilkan serat roti yang lembut, harum, dan mudah dicerna.",
+      title: "Lembut & Higienis",
+      description:
+        "Adonan difermentasi dengan waktu yang pas dan dikemas rapi agar tetap empuk, bersih, dan nikmat sampai ke tangan pembeli.",
       icon: "Hourglass",
     },
     {
       title: "Dipanggang Hangat Setiap Hari",
-      description: "Komitmen menyajikan setiap roti dan pastry langsung dari panggangan oven agar cita rasa terbaik sampai ke tangan Anda.",
+      description:
+        "Roti dan pastry selalu dipanggang segar dari dapur kami agar kesegaran dan aromanya tetap terjaga saat diantar.",
       icon: "Flame",
     },
   ],
   services: [
     {
       id: "roti-harian",
-      category: "Harian & Keluarga",
+      category: "Harian & Bekal Sekolah",
       title: "Aneka Roti Lembut & Milk Bun",
       description:
-        "Roti sobek lembut, milk bun viral yang empuk lumer, sourdough, dan roti manis beraneka rasa untuk kehangatan sarapan dan teman minum teh keluarga.",
+        "Roti sobek lembut, milk bun empuk, dan roti manis aneka isi yang pas untuk sarapan keluarga, bekal anak sekolah, maupun camilan sore.",
       icon: "Croissant",
     },
     {
       id: "pastry-viennoiserie",
-      category: "Pastry Otentik",
-      title: "Specialty Croissant & Danish",
+      category: "Pastry & Camilan",
+      title: "Croissant, Danish & Bolen Pisang",
       description:
-        "Croissant berlayer renyah dengan aroma butter mewah, bolen pisang khas yang legit, serta variasi Danish manis bertabur buah segar.",
+        "Croissant renyah dengan aroma butter yang harum, bolen pisang cokelat keju yang legit, serta pastry panggang hangat buatan rumahan.",
       icon: "CakeSlice",
     },
     {
-      id: "bolu-cake",
-      category: "Perayaan & Hadiah",
-      title: "Bolu Tradisional & Custom Cake",
+      id: "pesan-antar-wa",
+      category: "Pesan Mudah",
+      title: "Pesan & Antar Langsung via WhatsApp",
       description:
-        "Bolu gulung lembut, sponge cake, dan tart ulang tahun yang dapat disesuaikan tema desainnya untuk menyempurnakan hari istimewa Anda.",
+        "Tidak perlu repot keluar rumah—cukup pilih roti lewat chat WhatsApp, pesanan roti hangat langsung kami antarkan ke alamat Anda.",
+      icon: "LocalShipping",
+    },
+    {
+      id: "titip-jual-kantin",
+      category: "Mitra Jualan Sekitar",
+      title: "Titip Jual Minimarket & Kantin Sekolah",
+      description:
+        "Melayani pasokan dan titip jual roti kemasan higienis dengan harga ramah di kantong untuk minimarket, kantin sekolah, koperasi, dan warung.",
+      icon: "Store",
+    },
+    {
+      id: "bolu-cake",
+      category: "Kue & Syukuran",
+      title: "Bolu Rumahan & Kue Ulang Tahun",
+      description:
+        "Bolu gulung lembut, bolu potong, dan kue ulang tahun sederhana yang bisa dipesan sesuai selera untuk acara keluarga atau syukuran.",
       icon: "Gift",
     },
     {
       id: "cookies-hampers",
-      category: "Bingkisan & Event",
-      title: "Cookies Homemade & Snack Box",
+      category: "Arisan & Acara",
+      title: "Cookies Toples & Paket Snack Box",
       description:
-        "Kue kering toples premium serta paket snack box higienis nan lezat untuk kebutuhan rapat, arisan, syukuran, hingga hampers hari raya.",
+        "Kue kering rumahan dan paket snack box praktis untuk keperluan arisan, pengajian, rapat warga, acara sekolah, hingga bingkisan hari raya.",
       icon: "Boxes",
-    },
-    {
-      id: "b2b-supply",
-      category: "Kemitraan Usaha",
-      title: "Pasokan B2B Kafe & Restoran",
-      description:
-        "Kerja sama pasokan roti dan pastry konsisten dengan standar mutu terjamin untuk coffee shop, resto, dan mitra usaha kuliner.",
-      icon: "Store",
-    },
-    {
-      id: "baking-workshop",
-      category: "Edukasi Kuliner",
-      title: "Kelas & Demo Baking Rumahan",
-      description:
-        "Sesi sharing inspiratif belajar membuat aneka roti dan pastry rumahan lezat bernilai jual bersama baker Ayana.",
-      icon: "GraduationCap",
-    },
-  ],
-  initialNews: [
-    {
-      id: "news-1",
-      slug: "rahasia-laminated-dough-croissant-renyah",
-      title: "Rahasia di Balik Kelezatan Laminated Dough: Mengapa Croissant Renyah Sempurna?",
-      category: "Seni Patisserie",
-      date: "12 Mei 2025",
-      excerpt:
-        "Pelajari bagaimana teknik melipat mentega dan kontrol suhu ruang menentukan struktur sarang lebah pada croissant terbaik.",
-      thumbnail: "/images/hero-showcase.png",
-    },
-    {
-      id: "news-2",
-      slug: "manfaat-fermentasi-alami-untuk-pencernaan",
-      title: "Manfaat Fermentasi Roti Alami untuk Kesehatan Pencernaan Anda",
-      category: "Kesehatan & Nutrisi",
-      date: "08 Mei 2025",
-      excerpt:
-        "Bakteri asam laktat alami dan proses fermentasi lambat mengubah struktur gluten menjadi lebih ramah bagi sistem pencernaan.",
-      thumbnail: "/images/about-baker.png",
-    },
-    {
-      id: "news-3",
-      slug: "ayana-bakery-sudut-kafe-baru-dan-koleksi-pastry",
-      title: "Ayana Bakery Buka Sudut Kafe Baru: Nikmati Kopi Spesialti & Roti Hangat",
-      category: "Kabar Bakery",
-      date: "29 April 2025",
-      excerpt:
-        "Kini Anda dapat menikmati suasana santai di boutique cafe kami sembari menyeruput biji kopi arabika lokal dan pastry favorit.",
-      thumbnail: "/images/cafe-interior.png",
     },
   ],
 };
-

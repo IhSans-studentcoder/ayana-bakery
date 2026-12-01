@@ -1,26 +1,58 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { siteConfig } from "@/config/site";
+import type { SafeUser } from "@/lib/types";
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<SafeUser | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (active) {
+          setCurrentUser(data?.user || null);
+        }
+      })
+      .catch(() => {
+        if (active) setCurrentUser(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
+
+  const handleLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setCurrentUser(null);
+    setIsMobileMenuOpen(false);
+    router.push("/");
+    router.refresh();
+  };
 
   const navLinks = [
-    { label: "Beranda", href: "#beranda" },
-    { label: "Tentang Kami", href: "#tentang" },
-    { label: "Layanan", href: "#layanan" },
-    { label: "Berita", href: "#berita" },
-    { label: "Kontak", href: "#kontak" },
+    { label: "Beranda", href: "/#beranda" },
+    { label: "Tentang Kami", href: "/#tentang" },
+    { label: "Layanan", href: "/#layanan" },
+    { label: "Menu Roti", href: "/#katalog" },
+    { label: "Kontak", href: "/#kontak" },
   ];
+
+  const isAdmin = currentUser?.role_name?.toLowerCase() === "admin";
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-surface/95 backdrop-blur-xl border-b border-surface-container shadow-[0_12px_36px_-8px_rgba(74,62,57,0.06)] transition-all">
       <div className="h-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo & Name */}
-        <Link href="#beranda" className="flex items-center gap-3 group">
+        <Link href="/#beranda" className="flex items-center gap-3 group">
           <div className="relative w-11 h-11 rounded-full overflow-hidden border border-primary-container/40 bg-surface-container flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
             <Image
               src={siteConfig.logo.src}
@@ -42,7 +74,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Navigasi Utama">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -56,23 +88,57 @@ export default function Navbar() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-4">
-          <Link
-            href="/login"
-            className="inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-primary-container text-on-primary-container text-sm font-semibold shadow-[0_4px_20px_rgba(197,155,75,0.25)] hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-all"
+        <div className="hidden lg:flex items-center gap-3">
+          {currentUser ? (
+            <>
+              <Link
+                href={isAdmin ? "/dashboard" : "/akun"}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface-container text-secondary text-sm font-semibold hover:bg-surface-container-high transition-all"
+              >
+                <span className="material-symbols-outlined text-base">
+                  {isAdmin ? "dashboard" : "person"}
+                </span>
+                <span>{isAdmin ? "Dashboard" : "Akun"}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1 px-3 py-2.5 rounded-xl text-sm font-medium text-on-surface-variant hover:text-error transition-colors"
+              >
+                Keluar
+              </button>
+            </>
+          ) : (
+            <Link
+              href="/login"
+              className="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-surface-container text-secondary text-sm font-semibold hover:bg-surface-container-high transition-all"
+            >
+              Masuk
+            </Link>
+          )}
+
+          <a
+            href={siteConfig.contact.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary-container text-on-primary-container text-sm font-semibold shadow-[0_4px_20px_rgba(197,155,75,0.25)] hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-all"
           >
-            Masuk
-          </Link>
+            <span className="material-symbols-outlined text-base">chat</span>
+            <span>Pesan via WA</span>
+          </a>
         </div>
 
-        {/* Mobile Hamburger Button */}
-        <div className="flex md:hidden items-center gap-2">
-          <Link
-            href="/login"
-            className="px-4 py-2 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold"
+        {/* Mobile/Tablet Hamburger Button */}
+        <div className="flex lg:hidden items-center gap-2">
+          <a
+            href={siteConfig.contact.whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 rounded-lg bg-primary-container text-on-primary-container text-xs font-semibold inline-flex items-center gap-1.5"
           >
-            Masuk
-          </Link>
+            <span className="material-symbols-outlined text-sm">chat</span>
+            <span>Pesan WA</span>
+          </a>
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -89,8 +155,8 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-surface-container-high bg-surface px-6 py-5 shadow-xl animate-fadeIn">
-          <nav className="flex flex-col gap-4">
+        <div className="lg:hidden border-t border-surface-container-high bg-surface px-6 py-5 shadow-xl animate-fadeIn">
+          <nav className="flex flex-col gap-3" aria-label="Navigasi Mobile">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -101,15 +167,49 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-2">
-              <Link
-                href="#kontak"
+
+            <div className="flex flex-col gap-2 pt-2">
+              {currentUser ? (
+                <>
+                  <Link
+                    href={isAdmin ? "/dashboard" : "/akun"}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-surface-container text-secondary text-sm font-semibold"
+                  >
+                    <span className="material-symbols-outlined text-base">
+                      {isAdmin ? "dashboard" : "person"}
+                    </span>
+                    <span>{isAdmin ? "Buka Dashboard" : "Profil Akun"}</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="w-full px-5 py-2.5 rounded-xl text-sm font-semibold text-error hover:bg-error-container"
+                  >
+                    Keluar
+                  </button>
+                </>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-surface-container text-secondary text-sm font-semibold"
+                >
+                  <span className="material-symbols-outlined text-base">login</span>
+                  <span>Masuk Akun</span>
+                </Link>
+              )}
+
+              <a
+                href={siteConfig.contact.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-white text-sm font-semibold shadow-md"
               >
-                <span className="material-symbols-outlined text-base">storefront</span>
-                Hubungi Kami
-              </Link>
+                <span className="material-symbols-outlined text-base">chat</span>
+                Pesan Antar via WhatsApp
+              </a>
             </div>
           </nav>
         </div>
@@ -117,4 +217,3 @@ export default function Navbar() {
     </header>
   );
 }
-

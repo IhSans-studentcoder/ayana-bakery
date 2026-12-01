@@ -15,7 +15,7 @@ export default function AboutSection() {
               <div className="relative w-full h-[500px]">
                 <Image
                   src="/images/about-baker.png"
-                  alt="Master Baker Ayana Bakery sedang menguleni adonan"
+                  alt="Pembuat roti Ayana Bakery sedang menguleni adonan roti rumahan"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 40vw"
@@ -50,7 +50,7 @@ export default function AboutSection() {
               <div className="inline-flex items-center gap-2">
                 <span className="h-0.5 w-6 bg-primary" />
                 <span className="text-xs uppercase tracking-widest text-primary font-bold">
-                  Kisah Perjalanan Usaha
+                  Kisah Perjalanan Kami
                 </span>
               </div>
               <h2 className="font-serif text-3xl sm:text-4xl text-on-surface font-semibold leading-tight">
@@ -113,4 +113,3 @@ export default function AboutSection() {
     </section>
   );
 }
-

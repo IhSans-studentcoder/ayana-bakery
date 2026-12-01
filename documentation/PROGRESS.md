@@ -1,24 +1,25 @@
 # Progres Proyek - Ayana Bakery
 
-Terakhir diperbarui: 12 November 2026  
-Posisi saat ini: **Step 1 - Landing Page (Menunggu Konfirmasi Pengguna)**
+Terakhir diperbarui: 1 Desember 2026  
+Posisi saat ini: **Step 2 - User Management, Dashboard & Database Google Spreadsheet (Menunggu Konfirmasi Pengguna)**
 
 ## Checklist
 - [x] Inisiasi (data usaha & desain terkumpul)
-- [ ] STEP 1 - Landing page
-  - [x] Hero (Headline, ambient glow, trust stats, & visual showcase)
-  - [x] About (Kisah Rp50.000, 3 pilar kualitas, foto Master Baker)
-  - [x] Service (6 kartu produk & layanan homemade bakery)
-  - [x] Berita/Post (3 kartu artikel dapur & edukasi patisserie)
-  - [x] Contact + Google Maps (Form konsultasi, info toko, Google Maps embed)
-  - [x] Responsif & aksesibilitas dicek (Mobile drawer, layout fluid)
-  - [ ] Dikonfirmasi pengguna
+- [x] STEP 1 - Landing page
+  - [x] Hero (Headline roti rumahan, ambient glow, trust stats `20+` varian, & tombol pesan via WA)
+  - [x] About (Kisah Rp50.000, 3 pilar kualitas, foto proses pembuatan roti)
+  - [x] Service (6 kartu layanan skala rumahan: roti harian/bekal, pastry, pesan antar WA, titip jual minimarket & kantin sekolah, bolu/kue, cookies/snack box)
+  - [x] Berita/Post di landing page (dihapus sesuai permintaan pengguna agar fokus ke penjualan langsung & info usaha)
+  - [x] Contact + Google Maps (Form pesan cepat langsung terhubung ke WhatsApp, alamat Jl. Makrik No. 40 Bojong Rawalumbu Kota Bekasi, nomor WA `+62 877-7420-2356`, & Google Maps embed)
+  - [x] Responsif & aksesibilitas dicek
+  - [x] Dikonfirmasi pengguna (lanjut ke Step 2)
 - [ ] STEP 2 - User management & dashboard
-  - [ ] Apps Script (code.gs, setup.gs) + inisiasi tabel
-  - [ ] Login & register
-  - [ ] Role admin & user
-  - [ ] Dashboard: manajemen user, manajemen role, CRUD berita
-  - [ ] Upload media lokal
+  - [x] Apps Script (`code.gs`, `setup.gs`) + fungsi idempoten `initTables()`
+  - [x] Login (`/login`) & Register (`/register`) dengan hash `bcryptjs` & cookie `httpOnly` (`jose`)
+  - [x] Role `admin` & `user` (`is_system`) + proteksi middleware & server
+  - [x] Dashboard (`/dashboard`): manajemen user, manajemen role, CRUD produk roti, CRUD berita/info, & ganti password
+  - [x] Upload media lokal (`public/uploads/`, dibungkus `src/lib/storage.ts`)
+  - [x] Panduan setup di `documentation/SETUP.md`
   - [ ] Dikonfirmasi pengguna
 - [ ] STEP 3 - Pemesanan (opsional / dilewati)
   - [ ] Dikonfirmasi pengguna
@@ -27,26 +28,12 @@ Posisi saat ini: **Step 1 - Landing Page (Menunggu Konfirmasi Pengguna)**
   - [ ] Dikonfirmasi pengguna
 
 ## Catatan & Keputusan
-- Mengadopsi Design Token dari panduan `artisanal_warmth/DESIGN.md`: font *Playfair Display* & *Plus Jakarta Sans*, palet warna hangat emas kue (`#C59B4B`), caramelized amber (`#81542B`), background clotted cream (`#FDF9F3`), dan dark roast ink (`#1C1C18`).
-- Seluruh data profil usaha terpusat di `src/config/site.ts` sehingga mudah disesuaikan.
-- Aset gambar dummy dan logo resmi Ayana Bakery tersimpan rapi di `public/images/`.
-- Verifikasi build `npm run build` sukses 100% tanpa error (*production ready*).
-  np      
-## Panduan Aset Gambar Dummy (`public/images/`)
-Berikut daftar gambar placeholder lokal dan resolusi rekomendasinya:
-1. `logo.png` / `logo.jpg`: Logo Ayana Bakery (Rekomendasi: 512x512px transparan atau lingkaran).
-2. `hero-showcase.png`: Showcase roti artisanal & pastry hangat keemasan (Rekomendasi: 1200x1500px, rasio 4:5).
-3. `about-baker.png`: Master Baker meracik adonan sourdough (Rekomendasi: 1000x1200px, rasio 4:5 atau 1:1).
-4. `specialty-pastry.png`: Aneka pastry dan viennoiserie berlapis mentega (Rekomendasi: 800x600px, rasio 4:3).
-5. `cafe-interior.png`: Suasana sudut kafe & etalase roti Ayana (Rekomendasi: 800x500px, rasio 16:10).
+- Sesuai pilihan pengguna pada Step 2, Dashboard menyediakan **keduanya**: **CRUD Produk Roti** (tampil di katalog menu halaman utama) dan **CRUD Berita & Info** (tersedia di dashboard + halaman detail `/berita/[slug]` saat status `published`).
+- Seluruh rahasia (`APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `JWT_SECRET`), `code.gs`, `setup.gs`, dan `public/uploads/*` sudah masuk `.gitignore`.
+- Katalog produk di halaman utama memakai fallback starter produk jika koneksi Google Apps Script di `.env.local` belum diisi.
+- Catatan Media: penyimpanan gambar lokal (`public/uploads/`) berjalan di lokal, namun bersifat sementara di Vercel dan siap dimigrasikan lewat `src/lib/storage.ts` pada Step 4.
 
 ## Cara Menjalankan & Menguji Secara Lokal
-1. Server lokal saat ini sudah aktif di [http://localhost:3000](http://localhost:3000).
-2. Jika server dimatikan, jalankan:
-   ```bash
-   npm run dev
-   # atau untuk production preview
-   npm run build
-   npm run start
-   ```
-3. Buka peramban (browser) di [http://localhost:3000](http://localhost:3000).
+1. Ikuti panduan di `documentation/SETUP.md` untuk menghubungkan Google Spreadsheet & mengisi `.env.local`.
+2. Jalankan `npm run dev`, lalu buka [http://localhost:3000](http://localhost:3000).
+3. Login admin di `/login` dengan `admin@gmail.com` / `123456` (segera ganti password setelah login).

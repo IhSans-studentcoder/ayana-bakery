@@ -7,14 +7,14 @@ export default function ServiceSection() {
         return "bakery_dining";
       case "pastry-viennoiserie":
         return "cake";
+      case "pesan-antar-wa":
+        return "local_shipping";
+      case "titip-jual-kantin":
+        return "store";
       case "bolu-cake":
         return "celebration";
       case "cookies-hampers":
         return "featured_seasonal_and_gifts";
-      case "b2b-supply":
-        return "store";
-      case "baking-workshop":
-        return "school";
       default:
         return "bakery_dining";
     }
@@ -29,16 +29,16 @@ export default function ServiceSection() {
             <div className="inline-flex items-center gap-2">
               <span className="h-0.5 w-6 bg-primary" />
               <span className="text-xs uppercase tracking-widest text-primary font-bold">
-                Layanan & Produk
+                Layanan &amp; Produk
               </span>
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl text-on-surface font-semibold leading-tight">
-              Solusi Kuliner & Kebutuhan Bakery Terbaik
+              Pilihan Roti Rumahan &amp; Layanan Pesan Antar
             </h2>
           </div>
           <p className="text-sm sm:text-base text-on-surface-variant max-w-md">
-            Dari santapan sarapan harian yang menyehatkan hingga kebutuhan sajian mewah
-            perhelatan istimewa dan bingkisan eksklusif Anda.
+            Mulai dari roti bekal anak sekolah, titip jual di minimarket dan kantin sekolah,
+            hingga pesan antar roti hangat langsung lewat WhatsApp.
           </p>
         </div>
 
@@ -70,4 +70,3 @@ export default function ServiceSection() {
     </section>
   );
 }
-

@@ -10,14 +10,15 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "Ayana Bakery",
-    "Bakery Artisanal",
-    "Roti Homemade",
+    "Roti Homemade Bekasi",
+    "Bakery Bojong Rawalumbu",
+    "Roti Lembut Bekasi",
     "Croissant Renyah",
     "Milk Bun",
     "Bolen Pisang",
-    "Pastry Jakarta",
-    "Kue Ulang Tahun",
-    "Hampers Roti",
+    "Titip Jual Roti Kantin Sekolah",
+    "Pesan Roti WhatsApp Bekasi",
+    "Snack Box Rumahan",
   ],
   authors: [{ name: siteConfig.name }],
   openGraph: {
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
         url: "/images/hero-showcase.png",
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} Artisan Bread Showcase`,
+        alt: `${siteConfig.name} Roti & Pastry Rumahan`,
       },
     ],
     locale: "id_ID",
@@ -69,4 +70,3 @@ export default function RootLayout({
     </html>
   );
 }
-

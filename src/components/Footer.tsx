@@ -26,15 +26,15 @@ export default function Footer() {
                   Ayana Bakery
                 </span>
                 <span className="text-[10px] uppercase tracking-widest text-secondary mt-0.5 font-semibold">
-                  Homemade Bakery & Patisserie
+                  {siteConfig.brandTag} • Bekasi
                 </span>
               </div>
             </div>
 
             <p className="text-sm text-on-surface-variant max-w-md leading-relaxed">
-              Mahakarya aneka roti lembut, milk bun, croissant, dan pastry artisanal
-              bernuansa kehangatan keluarga. Dibuat dengan bahan alami pilihan dan penuh
-              rasa syukur sejak 2021.
+              Aneka roti lembut, milk bun, croissant, dan pastry rumahan yang dipanggang
+              hangat setiap hari. Melayani pesan antar via WhatsApp serta titip jual untuk
+              minimarket dan kantin sekolah sejak 2021.
             </p>
 
             <div className="flex items-center gap-3 mt-2">
@@ -42,14 +42,14 @@ export default function Footer() {
                 href={siteConfig.contact.whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp"
+                aria-label="WhatsApp Ayana Bakery"
                 className="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all shadow-sm"
               >
                 <span className="material-symbols-outlined text-lg">chat</span>
               </a>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                aria-label="Email"
+                aria-label="Email Ayana Bakery"
                 className="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all shadow-sm"
               >
                 <span className="material-symbols-outlined text-lg">mail</span>
@@ -58,7 +58,7 @@ export default function Footer() {
                 href={siteConfig.contact.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Google Maps"
+                aria-label="Google Maps Ayana Bakery"
                 className="w-10 h-10 rounded-full bg-surface-container border border-outline-variant/30 flex items-center justify-center text-on-surface-variant hover:bg-primary-container hover:text-on-primary-container transition-all shadow-sm"
               >
                 <span className="material-symbols-outlined text-lg">location_on</span>
@@ -74,7 +74,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-2.5">
               <li>
                 <Link
-                  href="#beranda"
+                  href="/#beranda"
                   className="text-sm text-on-surface-variant hover:text-primary transition-colors"
                 >
                   Beranda
@@ -82,7 +82,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#tentang"
+                  href="/#tentang"
                   className="text-sm text-on-surface-variant hover:text-primary transition-colors"
                 >
                   Tentang Kisah Ayana
@@ -90,26 +90,26 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#layanan"
+                  href="/#layanan"
                   className="text-sm text-on-surface-variant hover:text-primary transition-colors"
                 >
-                  Layanan & Varian Produk
+                  Layanan &amp; Varian Produk
                 </Link>
               </li>
               <li>
                 <Link
-                  href="#berita"
+                  href="/#katalog"
                   className="text-sm text-on-surface-variant hover:text-primary transition-colors"
                 >
-                  Warta & Resep Dapur
+                  Menu Roti Pilihan
                 </Link>
               </li>
               <li>
                 <Link
-                  href="#kontak"
+                  href="/#kontak"
                   className="text-sm text-on-surface-variant hover:text-primary transition-colors"
                 >
-                  Kontak & Lokasi Toko
+                  Kontak &amp; Lokasi Bakery
                 </Link>
               </li>
             </ul>
@@ -118,7 +118,7 @@ export default function Footer() {
           {/* Store Location & Hours */}
           <div className="lg:col-span-4 flex flex-col gap-4">
             <h4 className="font-serif text-lg font-semibold text-on-surface">
-              Bakery & Outlet
+              Lokasi &amp; Kontak
             </h4>
             <div className="flex flex-col gap-3 text-sm text-on-surface-variant">
               <div className="flex items-start gap-3">
@@ -131,7 +131,14 @@ export default function Footer() {
                 <span className="material-symbols-outlined text-primary text-xl">
                   call
                 </span>
-                <span>{siteConfig.contact.phone}</span>
+                <a
+                  href={siteConfig.contact.whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-primary transition-colors font-medium"
+                >
+                  {siteConfig.contact.phone}
+                </a>
               </div>
               <div className="flex items-center gap-3">
                 <span className="material-symbols-outlined text-primary text-xl">
@@ -145,13 +152,13 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-6 border-t border-surface-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant">
-          <p>© {currentYear} Ayana Bakery. Seluruh Hak Cipta Dilindungi Undang-Undang.</p>
+          <p>© {currentYear} Ayana Bakery. Seluruh Hak Cipta Dilindungi.</p>
           <div className="flex items-center gap-6">
-            <Link href="#kontak" className="hover:text-primary transition-colors">
-              Kebijakan Privasi
+            <Link href="#layanan" className="hover:text-primary transition-colors">
+              Layanan &amp; Titip Jual
             </Link>
             <Link href="#kontak" className="hover:text-primary transition-colors">
-              Syarat & Ketentuan
+              Pesan via WhatsApp
             </Link>
           </div>
         </div>
@@ -159,4 +166,3 @@ export default function Footer() {
     </footer>
   );
 }
-

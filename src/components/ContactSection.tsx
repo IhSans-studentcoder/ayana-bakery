@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
 export default function ContactSection() {
@@ -10,9 +9,23 @@ export default function ContactSection() {
     name: "",
     email: "",
     whatsapp: "",
-    subject: "Pemesanan Roti & Pastry",
+    subject: "Pesan Antar Roti & Pastry (via WA)",
     message: "",
   });
+
+  const buildWhatsAppOrderUrl = () => {
+    const lines = [
+      `Halo Ayana Bakery, saya ${formData.name || "Pelanggan"}.`,
+      `Kebutuhan: ${formData.subject}`,
+      formData.whatsapp ? `No. WA: ${formData.whatsapp}` : "",
+      formData.email ? `Email: ${formData.email}` : "",
+      `Pesan: ${formData.message}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    return `https://wa.me/6287774202356?text=${encodeURIComponent(lines)}`;
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +35,7 @@ export default function ContactSection() {
   return (
     <section id="kontak" className="w-full py-20 md:py-28 bg-surface">
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
-        <div className="flex flex-col gap-2 max-w-xl">
+        <div className="flex flex-col gap-2 max-w-2xl">
           <div className="inline-flex items-center gap-2">
             <span className="h-0.5 w-6 bg-primary" />
             <span className="text-xs uppercase tracking-widest text-primary font-bold">
@@ -30,11 +43,11 @@ export default function ContactSection() {
             </span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl text-on-surface font-semibold">
-            Kami Senang Mendengar dari Anda
+            Pesan Roti &amp; Kerja Sama Titip Jual
           </h2>
           <p className="text-sm sm:text-base text-on-surface-variant">
-            Punya pertanyaan seputar pesanan khusus, snack box hampers, atau kemitraan
-            suplai kafe? Tim Ayana Bakery siap melayani dengan ramah dan hangat.
+            Mau pesan roti hangat untuk diantar ke rumah lewat WhatsApp, pesan snack box
+            acara, atau titip jual di minimarket dan kantin sekolah? Hubungi kami dengan mudah.
           </p>
         </div>
 
@@ -43,7 +56,7 @@ export default function ContactSection() {
           <div className="lg:col-span-7 flex flex-col gap-8">
             {/* Quick Info Cards */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex items-start gap-4 p-5 rounded-2xl bg-surface-container-low border border-outline-variant/30 shadow-sm">
+              <div className="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-outline-variant/30 shadow-sm">
                 <div className="w-10 h-10 rounded-xl bg-primary-fixed/50 text-primary flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-xl">location_on</span>
                 </div>
@@ -57,13 +70,13 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 p-5 rounded-2xl bg-surface-container-low border border-outline-variant/30 shadow-sm">
+              <div className="flex items-start gap-4 p-5 rounded-2xl bg-surface border border-outline-variant/30 shadow-sm">
                 <div className="w-10 h-10 rounded-xl bg-primary-fixed/50 text-primary flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-xl">call</span>
                 </div>
                 <div className="flex flex-col">
                   <span className="text-xs uppercase font-bold tracking-wider text-secondary">
-                    WhatsApp & Telepon
+                    WhatsApp &amp; Telepon
                   </span>
                   <a
                     href={siteConfig.contact.whatsappLink}
@@ -81,30 +94,42 @@ export default function ContactSection() {
             </div>
 
             {/* Contact Form Card */}
-            <div className="p-8 rounded-3xl bg-surface-container-low border border-outline-variant/30 shadow-sm flex flex-col gap-6">
+            <div className="p-8 rounded-3xl bg-surface border border-outline-variant/30 shadow-sm flex flex-col gap-6">
               <h3 className="font-serif text-xl font-semibold text-on-surface">
-                Kirim Pesan atau Konsultasi Pesanan
+                Formulir Pesanan &amp; Pertanyaan Cepat
               </h3>
 
               {isSubmitted ? (
-                <div className="p-6 rounded-2xl bg-surface border border-primary/30 flex flex-col items-center text-center gap-3 animate-fadeIn">
+                <div className="p-6 rounded-2xl bg-surface-container-low border border-primary/30 flex flex-col items-center text-center gap-3 animate-fadeIn">
                   <div className="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
                     <span className="material-symbols-outlined text-2xl">check</span>
                   </div>
                   <h4 className="font-serif text-lg font-semibold text-on-surface">
-                    Pesan Anda Telah Diterima!
+                    Ringkasan Pesan Siap Dikirim!
                   </h4>
                   <p className="text-sm text-on-surface-variant max-w-md">
-                    Terima kasih telah menghubungi Ayana Bakery. Tim kami akan segera
-                    menghubungi Anda melalui WhatsApp atau Email dalam 1x24 jam kerja.
+                    Klik tombol di bawah ini untuk langsung mengirim detail pesanan Anda
+                    ke WhatsApp Ayana Bakery ({siteConfig.contact.whatsapp}) agar segera
+                    kami proses dan antarkan.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setIsSubmitted(false)}
-                    className="mt-2 text-xs font-semibold text-primary underline"
-                  >
-                    Kirim pesan lain
-                  </button>
+                  <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
+                    <a
+                      href={buildWhatsAppOrderUrl()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary-container text-on-primary-container text-sm font-semibold shadow-md hover:bg-primary-fixed-dim transition-all"
+                    >
+                      <span className="material-symbols-outlined text-lg">chat</span>
+                      <span>Kirim Sekarang via WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setIsSubmitted(false)}
+                      className="px-4 py-3 text-xs font-semibold text-primary underline"
+                    >
+                      Ubah isi pesan
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -121,42 +146,42 @@ export default function ContactSection() {
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
-                        placeholder="Contoh: Raden Wijaya"
-                        className="w-full px-4 py-3 rounded-xl bg-surface text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                        placeholder="Contoh: Ibu Sari / Pak Budi"
+                        className="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="email" className="text-xs font-semibold text-on-surface-variant">
-                        Alamat Email <span className="text-error">*</span>
+                      <label htmlFor="whatsapp" className="text-xs font-semibold text-on-surface-variant">
+                        Nomor WhatsApp <span className="text-error">*</span>
                       </label>
                       <input
-                        id="email"
-                        type="email"
+                        id="whatsapp"
+                        type="tel"
                         required
-                        value={formData.email}
+                        value={formData.whatsapp}
                         onChange={(e) =>
-                          setFormData({ ...formData, email: e.target.value })
+                          setFormData({ ...formData, whatsapp: e.target.value })
                         }
-                        placeholder="nama@email.com"
-                        className="w-full px-4 py-3 rounded-xl bg-surface text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                        placeholder="Contoh: 0877-xxxx-xxxx"
+                        className="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="whatsapp" className="text-xs font-semibold text-on-surface-variant">
-                        Nomor WhatsApp
+                      <label htmlFor="email" className="text-xs font-semibold text-on-surface-variant">
+                        Alamat Email (Opsional)
                       </label>
                       <input
-                        id="whatsapp"
-                        type="tel"
-                        value={formData.whatsapp}
+                        id="email"
+                        type="email"
+                        value={formData.email}
                         onChange={(e) =>
-                          setFormData({ ...formData, whatsapp: e.target.value })
+                          setFormData({ ...formData, email: e.target.value })
                         }
-                        placeholder="+62 812..."
-                        className="w-full px-4 py-3 rounded-xl bg-surface text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                        placeholder="nama@email.com"
+                        className="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
                       />
                     </div>
                     <div className="flex flex-col gap-1.5">
@@ -169,13 +194,12 @@ export default function ContactSection() {
                         onChange={(e) =>
                           setFormData({ ...formData, subject: e.target.value })
                         }
-                        className="w-full px-4 py-3 rounded-xl bg-surface text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                        className="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
                       >
-                        <option>Pemesanan Roti & Pastry Harian</option>
-                        <option>Bolu & Custom Cake Perayaan</option>
-                        <option>Paket Snack Box & Hampers</option>
-                        <option>Kerja Sama Suplai Kafe (B2B)</option>
-                        <option>Private Baking Workshop</option>
+                        <option>Pesan Antar Roti &amp; Pastry (via WA)</option>
+                        <option>Titip Jual Minimarket / Kantin Sekolah</option>
+                        <option>Paket Snack Box &amp; Acara Rumahan</option>
+                        <option>Bolu &amp; Kue Ulang Tahun</option>
                         <option>Pertanyaan Umum Lainnya</option>
                       </select>
                     </div>
@@ -183,7 +207,7 @@ export default function ContactSection() {
 
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="message" className="text-xs font-semibold text-on-surface-variant">
-                      Pesan Anda <span className="text-error">*</span>
+                      Rincian Pesanan / Alamat Pengantaran <span className="text-error">*</span>
                     </label>
                     <textarea
                       id="message"
@@ -193,8 +217,8 @@ export default function ContactSection() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="Tuliskan rincian pesanan, tanggal kebutuhan, atau hal yang ingin Anda tanyakan..."
-                      className="w-full px-4 py-3 rounded-xl bg-surface text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                      placeholder="Tuliskan varian roti, jumlah pesanan, alamat pengantaran, atau nama kantin/minimarket Anda..."
+                      className="w-full px-4 py-3 rounded-xl bg-surface-container-low text-on-surface text-sm border border-outline-variant/30 focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
                     />
                   </div>
 
@@ -202,8 +226,8 @@ export default function ContactSection() {
                     type="submit"
                     className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-primary-container text-on-primary-container text-sm font-semibold shadow-[0_4px_20px_rgba(197,155,75,0.25)] hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-all self-start"
                   >
-                    <span className="material-symbols-outlined text-lg">send</span>
-                    <span>Kirim Pesan</span>
+                    <span className="material-symbols-outlined text-lg">chat</span>
+                    <span>Lanjut ke WhatsApp</span>
                   </button>
                 </form>
               )}
@@ -212,11 +236,11 @@ export default function ContactSection() {
 
           {/* Google Maps Embed & Store Location Card (5 Cols) */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="h-full min-h-[440px] rounded-3xl overflow-hidden shadow-sm bg-surface-container-low border border-outline-variant/30 flex flex-col">
+            <div className="h-full min-h-[440px] rounded-3xl overflow-hidden shadow-sm bg-surface border border-outline-variant/30 flex flex-col">
               {/* Responsive Google Maps Embed */}
               <div className="w-full h-80 relative bg-surface-container">
                 <iframe
-                  title="Peta Lokasi Ayana Bakery"
+                  title="Peta Lokasi Ayana Bakery di Bojong Rawalumbu, Kota Bekasi"
                   src={siteConfig.contact.mapsEmbedUrl}
                   width="100%"
                   height="100%"
@@ -269,18 +293,20 @@ export default function ContactSection() {
                         Layanan Pengiriman
                       </span>
                       <span className="text-xs text-on-surface-variant">
-                        Instant Delivery, Sameday, & Ambil Langsung di Toko
+                        Antar Pesanan via WA, Ojek Online, &amp; Ambil di Lokasi
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-surface border border-outline-variant/30 flex items-center gap-3">
+                <div className="p-4 rounded-2xl bg-surface-container-low border border-outline-variant/30 flex items-center gap-3">
                   <span className="material-symbols-outlined text-secondary text-xl shrink-0">
                     info
                   </span>
                   <p className="text-xs text-on-surface-variant">
-                    Untuk pemesanan kue ulang tahun bertema khusus atau hampers besar, mohon hubungi kami minimal H-2 sebelum tanggal pengantaran.
+                    Untuk pesanan snack box acara, stok titip jual minimarket atau kantin
+                    sekolah, maupun kue ulang tahun, mohon hubungi kami minimal H-1
+                    sebelumnya via WhatsApp.
                   </p>
                 </div>
               </div>
@@ -291,4 +317,3 @@ export default function ContactSection() {
     </section>
   );
 }
-

@@ -18,14 +18,14 @@ export default function HeroSection() {
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-container-high shadow-sm border border-outline-variant/30">
               <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
               <span className="text-xs font-semibold tracking-wider uppercase text-secondary">
-                Homemade Bakery & Patisserie
+                {siteConfig.brandTag} • Bekasi
               </span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-on-surface font-semibold tracking-tight leading-[1.12]">
-              Kehangatan Roti Artisan & Pastry Otentik,{" "}
+              Roti Rumahan Lembut &amp; Pastry Hangat,{" "}
               <span className="italic text-primary font-normal">
-                Dipanggang dengan Cinta
+                Dipanggang Segar
               </span>{" "}
               Setiap Pagi
             </h1>
@@ -35,19 +35,21 @@ export default function HeroSection() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                href="#layanan"
+              <a
+                href={siteConfig.contact.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-primary-container text-on-primary-container font-semibold text-sm shadow-[0_4px_20px_rgba(197,155,75,0.25)] hover:bg-primary-fixed-dim hover:text-on-primary-fixed transition-all"
               >
-                <span>Jelajahi Koleksi Roti</span>
-                <span className="material-symbols-outlined text-lg">arrow_forward</span>
-              </Link>
+                <span className="material-symbols-outlined text-lg">chat</span>
+                <span>Pesan Antar via WhatsApp</span>
+              </a>
               <Link
-                href="#kontak"
+                href="#layanan"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-surface-container text-secondary font-semibold text-sm hover:bg-surface-container-highest transition-all border border-outline-variant/30"
               >
-                <span className="material-symbols-outlined text-lg">storefront</span>
-                <span>Kunjungi Bakery Kami</span>
+                <span>Lihat Produk &amp; Layanan</span>
+                <span className="material-symbols-outlined text-lg">arrow_forward</span>
               </Link>
             </div>
 
@@ -74,7 +76,7 @@ export default function HeroSection() {
             <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-surface-container-high aspect-[4/5] flex items-center justify-center border border-outline-variant/30">
               <Image
                 src="/images/hero-showcase.png"
-                alt="Ayana Bakery Artisanal Bread & Pastry Showcase"
+                alt="Koleksi roti homemade dan pastry hangat Ayana Bakery"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 45vw"
@@ -88,10 +90,10 @@ export default function HeroSection() {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-sm text-on-surface font-semibold">
-                    100% Bahan Pilihan & Alami
+                    100% Bahan Pilihan &amp; Alami
                   </span>
                   <span className="text-xs text-on-surface-variant">
-                    Fermentasi lembut tanpa pengawet sintetis
+                    Tanpa pengawet, aman untuk bekal anak &amp; keluarga
                   </span>
                 </div>
               </div>
@@ -105,7 +107,7 @@ export default function HeroSection() {
                   verified
                 </span>
                 <span className="text-xs tracking-wider uppercase font-semibold">
-                  Fresh Daily Batch
+                  Fresh Setiap Hari
                 </span>
               </div>
             </div>
@@ -115,4 +117,3 @@ export default function HeroSection() {
     </section>
   );
 }
-
