@@ -33,12 +33,11 @@ export async function POST(request: Request) {
       );
     }
 
-    const existing = await findOneRecord<UserRecord>(
-      "Users",
-      "email",
-      email,
-      true
-    );
+    const [existing, userRole] = await Promise.all([
+      findOneRecord<UserRecord>("Users", "email", email, true),
+      findOneRecord<RoleRecord>("Roles", "name", "user", true),
+    ]);
+
     if (existing) {
       return NextResponse.json(
         {
@@ -49,12 +48,6 @@ export async function POST(request: Request) {
       );
     }
 
-    const userRole = await findOneRecord<RoleRecord>(
-      "Roles",
-      "name",
-      "user",
-      true
-    );
     if (!userRole) {
       return NextResponse.json(
         {

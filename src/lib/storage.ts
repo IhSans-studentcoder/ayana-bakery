@@ -1,11 +1,16 @@
 import { promises as fs } from "fs";
 import path from "path";
 import crypto from "crypto";
+import {
+  deleteMediaFromDrive,
+  isAppsScriptConfigured,
+  uploadMediaToDrive,
+} from "./apps-script";
 
 /**
- * Modul abstraksi penyimpanan media lokal.
- * Saat migrasi ke penyimpanan cloud di Step 4 (Vercel Blob / Cloudinary / Google Drive),
- * cukup ubah implementasi `saveFile` dan `deleteFile` di file ini.
+ * Modul abstraksi penyimpanan media.
+ * Menggunakan Google Drive (melalui Google Apps Script) saat terkonfigurasi,
+ * dengan fallback lokal `public/uploads/` jika Apps Script belum disiapkan.
  */
 
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
@@ -39,6 +44,26 @@ function hasValidImageSignature(buffer: Buffer, mimeType: string): boolean {
   return false;
 }
 
+export function extractGoogleDriveFileId(urlOrPath: string): string | null {
+  if (!urlOrPath) return null;
+  try {
+    const parsed = new URL(urlOrPath);
+    if (parsed.hostname.includes("drive.google.com")) {
+      const idParam = parsed.searchParams.get("id");
+      if (idParam) return idParam;
+      const match = parsed.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (match?.[1]) return match[1];
+    }
+    if (parsed.hostname.includes("googleusercontent.com")) {
+      const match = parsed.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      if (match?.[1]) return match[1];
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export class StorageValidationError extends Error {
   constructor(message: string) {
     super(message);
@@ -69,23 +94,44 @@ export async function saveFile(file: File, prefix = "media"): Promise<string> {
     );
   }
 
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
-
-  const safePrefix = prefix.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || "media";
+  const safePrefix =
+    prefix.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 24) || "media";
   const uniqueId = crypto.randomBytes(8).toString("hex");
   const filename = `${safePrefix}-${Date.now()}-${uniqueId}${ext}`;
-  const targetPath = path.join(UPLOAD_DIR, filename);
 
+  if (isAppsScriptConfigured()) {
+    const uploaded = await uploadMediaToDrive({
+      fileName: filename,
+      mimeType: file.type,
+      base64Data: buffer.toString("base64"),
+    });
+    return uploaded.url;
+  }
+
+  await fs.mkdir(UPLOAD_DIR, { recursive: true });
+  const targetPath = path.join(UPLOAD_DIR, filename);
   await fs.writeFile(targetPath, buffer);
   return `/uploads/${filename}`;
 }
 
-export async function deleteFile(publicPath: string): Promise<void> {
-  if (!publicPath || !publicPath.startsWith("/uploads/")) {
+export async function deleteFile(mediaPathOrUrl: string): Promise<void> {
+  if (!mediaPathOrUrl) return;
+
+  const driveFileId = extractGoogleDriveFileId(mediaPathOrUrl);
+  if (driveFileId && isAppsScriptConfigured()) {
+    try {
+      await deleteMediaFromDrive(driveFileId);
+    } catch {
+      // Abaikan jika gagal menghapus di Drive agar proses hapus record tetap berjalan
+    }
     return;
   }
 
-  const fileName = path.basename(publicPath);
+  if (!mediaPathOrUrl.startsWith("/uploads/")) {
+    return;
+  }
+
+  const fileName = path.basename(mediaPathOrUrl);
   if (!fileName || fileName === ".gitkeep") {
     return;
   }

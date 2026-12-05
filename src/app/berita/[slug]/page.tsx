@@ -56,6 +56,7 @@ export default async function NewsDetailPage({
             src={article.thumbnail_path || "/images/hero-showcase.png"}
             alt={article.title}
             fill
+            unoptimized={Boolean(article.thumbnail_path?.startsWith("http"))}
             className="object-cover"
             sizes="(max-width: 768px) 100vw, 768px"
           />

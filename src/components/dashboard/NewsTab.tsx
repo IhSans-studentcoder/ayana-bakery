@@ -274,6 +274,7 @@ export default function NewsTab({ news, loading, onRefresh }: NewsTabProps) {
                   src={item.thumbnail_path || "/images/hero-showcase.png"}
                   alt={item.title}
                   fill
+                  unoptimized={Boolean(item.thumbnail_path?.startsWith("http"))}
                   className="object-cover"
                   sizes="144px"
                 />
@@ -378,6 +379,7 @@ export default function NewsTab({ news, loading, onRefresh }: NewsTabProps) {
                 src={previewItem.thumbnail_path || "/images/hero-showcase.png"}
                 alt={previewItem.title}
                 fill
+                unoptimized={Boolean(previewItem.thumbnail_path?.startsWith("http"))}
                 className="object-cover"
                 sizes="640px"
               />

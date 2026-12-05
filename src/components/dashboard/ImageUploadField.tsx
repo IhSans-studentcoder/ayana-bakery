@@ -61,6 +61,7 @@ export default function ImageUploadField({
             src={value || "/images/hero-showcase.png"}
             alt={label}
             fill
+            unoptimized={Boolean(value?.startsWith("http"))}
             className="object-cover"
             sizes="96px"
           />
@@ -88,8 +89,9 @@ export default function ImageUploadField({
               </button>
             )}
           </div>
-          <p className="text-[11px] text-on-surface-variant">
-            Format JPG, PNG, atau WEBP (maks. 3 MB). Path: <code>{value || "-"}</code>
+          <p className="text-[11px] text-on-surface-variant break-all">
+            Format JPG, PNG, atau WEBP (maks. 3 MB). Disimpan ke Google Drive. Link:{" "}
+            <code>{value || "-"}</code>
           </p>
           {uploadError && (
             <p role="alert" className="text-xs text-error font-medium">

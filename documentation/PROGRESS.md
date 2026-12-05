@@ -18,7 +18,7 @@ Posisi saat ini: **Step 2 - User Management, Dashboard & Database Google Spreads
   - [x] Login (`/login`) & Register (`/register`) dengan hash `bcryptjs` & cookie `httpOnly` (`jose`)
   - [x] Role `admin` & `user` (`is_system`) + proteksi middleware & server
   - [x] Dashboard (`/dashboard`): manajemen user, manajemen role, CRUD produk roti, CRUD berita/info, & ganti password
-  - [x] Upload media lokal (`public/uploads/`, dibungkus `src/lib/storage.ts`)
+  - [x] Upload media ke Google Drive (`src/lib/storage.ts` + `code.gs`, link Drive disimpan di Spreadsheet; fallback lokal `public/uploads/` jika offline)
   - [x] Panduan setup di `documentation/SETUP.md`
   - [ ] Dikonfirmasi pengguna
 - [ ] STEP 3 - Pemesanan (opsional / dilewati)
@@ -31,7 +31,7 @@ Posisi saat ini: **Step 2 - User Management, Dashboard & Database Google Spreads
 - Sesuai pilihan pengguna pada Step 2, Dashboard menyediakan **keduanya**: **CRUD Produk Roti** (tampil di katalog menu halaman utama) dan **CRUD Berita & Info** (tersedia di dashboard + halaman detail `/berita/[slug]` saat status `published`).
 - Seluruh rahasia (`APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `JWT_SECRET`), `code.gs`, `setup.gs`, dan `public/uploads/*` sudah masuk `.gitignore`.
 - Katalog produk di halaman utama memakai fallback starter produk jika koneksi Google Apps Script di `.env.local` belum diisi.
-- Catatan Media: penyimpanan gambar lokal (`public/uploads/`) berjalan di lokal, namun bersifat sementara di Vercel dan siap dimigrasikan lewat `src/lib/storage.ts` pada Step 4.
+- Media yang diunggah lewat dashboard kini otomatis disimpan ke folder Google Drive `Ayana Bakery Media` via Apps Script dan link gambarnya disimpan di Spreadsheet (sudah siap untuk deploy ke Vercel tanpa kehilangan file).
 
 ## Cara Menjalankan & Menguji Secara Lokal
 1. Ikuti panduan di `documentation/SETUP.md` untuk menghubungkan Google Spreadsheet & mengisi `.env.local`.

@@ -308,6 +308,7 @@ export default function ProductsTab({
                     src={item.image_path || "/images/hero-showcase.png"}
                     alt={item.name}
                     fill
+                    unoptimized={Boolean(item.image_path?.startsWith("http"))}
                     className="object-cover"
                     sizes="112px"
                   />

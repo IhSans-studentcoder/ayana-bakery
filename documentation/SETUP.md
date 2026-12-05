@@ -35,13 +35,11 @@ Dokumen ini menjelaskan cara menghubungkan website Ayana Bakery dengan **Google 
 2. Di toolbar atas (sebelah tombol *Run* / *Debug*), pilih fungsi **`initTables`**.
 3. Klik **Run**.
 4. Saat pertama kali dijalankan, Google akan meminta izin (*Authorization required*). Klik **Review permissions** > pilih akun Google Anda > jika muncul peringatan *"Google hasn't verified this app"*, klik **Advanced** > **Go to ... (unsafe)** > **Allow**.
-5. Setelah selesai, cek Google Spreadsheet Anda. Empat sheet otomatis terbuat:
-   - `Roles` (berisi role bawaan `admin` & `user`)
-   - `Users` (berisi akun admin awal `admin@gmail.com`)
-   - `News`
-   - `Products` (berisi 4 contoh produk awal)
+5. Setelah selesai, cek Google Spreadsheet dan Google Drive Anda:
+   - Di Spreadsheet, empat sheet otomatis terbuat (`Roles`, `Users`, `News`, `Products`).
+   - Di Google Drive, folder **`Ayana Bakery Media`** otomatis dibuat untuk menyimpan foto produk dan berita, serta ID-nya disimpan di *Script Properties* (`GDRIVE_FOLDER_ID`).
 
-> `initTables()` bersifat **idempoten** (aman dijalankan ulang berkali-kali tanpa membuat data ganda).
+> `initTables()` bersifat **idempoten** (aman dijalankan ulang berkali-kali tanpa membuat data ganda). Jika Anda memperbarui `code.gs` dan `setup.gs` untuk fitur Google Drive, jalankan `initTables()` sekali lagi untuk menyetujui izin akses Google Drive (`DriveApp`).
 
 ---
 
@@ -86,8 +84,8 @@ JWT_SECRET=isi_string_acak_minimal_32_karakter
 
 ---
 
-## 7. Catatan Penting Media (Upload Gambar)
+## 7. Penyimpanan Media di Google Drive
 
-- Gambar yang diunggah lewat dashboard saat ini disimpan secara lokal di folder `public/uploads/` (dikelola melalui `src/lib/storage.ts`).
-- Cara ini berfungsi lancar di komputer lokal (*development*), **tetapi di Vercel disk bersifat sementara dan hanya-baca saat production**, sehingga file baru yang diunggah di Vercel tidak akan bertahan permanen.
-- Pada **Step 4 (Deploy)** nanti, modul `src/lib/storage.ts` bisa langsung dihubungkan ke penyimpanan cloud (seperti Vercel Blob, Cloudinary, atau Google Drive) tanpa mengubah kode tampilan dashboard.
+- Gambar yang diunggah lewat dashboard (foto produk roti & thumbnail berita) **otomatis dikirim ke folder `Ayana Bakery Media` di Google Drive** melalui Google Apps Script (`code.gs`), disetel akses lihat publik (*Anyone with the link*), dan link gambarnya (`https://drive.google.com/thumbnail?id=...&sz=w1600`) disimpan di Google Spreadsheet.
+- Dengan skema ini, gambar tetap aman dan tampil baik di komputer lokal maupun setelah di-deploy ke **Vercel** (tidak hilang saat server restart).
+- Jika suatu produk/berita dihapus atau fotonya diganti, file gambar lama di Google Drive otomatis dipindahkan ke *Trash* (Tempat Sampah).
